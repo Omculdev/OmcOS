@@ -1,0 +1,30 @@
+#include "Utils/General/Types.h"
+#include "StandartLibrary/Math.h"
+#include "StandartLibrary/BitField.h"
+#include <stdbool.h>
+
+void BitFieldInit(BitField* const bitfield) {
+    bitfield->field = 0;
+}
+
+b8 BitFieldSetBitTrue(BitField* const bitfield, u8 bit) {
+    if (bit > 31) {
+        return false;
+    }
+
+    bitfield->field = bitfield->field | (1u << bit);  
+    return true;
+}
+
+b8 BitFieldSetBitFalse(BitField* const bitfield, u8 bit) {
+    if (bit > 31) {
+        return false;
+    }
+
+    bitfield->field = bitfield->field & (~(1u << bit));
+    return true;
+}
+
+void BitFieldResetBits(BitField* const bitfield) {
+    bitfield->field = 0;
+}

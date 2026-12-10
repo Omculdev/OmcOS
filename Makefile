@@ -9,13 +9,17 @@ SRC_DIR = Code/SourceCode
 INC_DIR = Code/Headers
 BUILD_DIR = Build
 
-SRCS = $(wildcard $(SRC_DIR)/*.c)
+rwildcard = $(foreach d,$(wildcard $(1:=/*)),$(call rwildcard,$d,$2) $(filter $(subst *,%,$2),$d))
+SRCS = $(call rwildcard,Code/SourceCode,*.c)
+INC_DIRS = $(INC_DIR) $(sort $(dir $(call rwildcard,$(INC_DIR),*.h)))
 
-OBJS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(SRCS))
+
+OBJS = $(patsubst %.c, $(BUILD_DIR)/%.o, $(notdir $(SRCS)))
 
 DEPS = $(OBJS:.o=.d)
+vpath %.c $(sort $(dir $(SRCS)))
 
-CFLAGS  = --target=arm-none-eabi -mcpu=cortex-m4 -mthumb -O0 -g -ffreestanding -I$(INC_DIR) -MMD -MP
+CFLAGS  = --target=arm-none-eabi -mcpu=cortex-m4 -mthumb -O0 -g -ffreestanding $(addprefix -I,$(INC_DIRS)) -MMD -MP
 
 LDFLAGS = --target=arm-none-eabi -mcpu=cortex-m4 -mthumb -nostdlib -fuse-ld=lld -T $(LD_SCRIPT)
 
@@ -24,7 +28,7 @@ all: $(BUILD_DIR)/$(TARGET).bin
 $(BUILD_DIR)/$(TARGET).elf: $(OBJS)
 	$(CC) $(LDFLAGS) $(OBJS) -o $@
 
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+$(BUILD_DIR)/%.o: %.c
 	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
