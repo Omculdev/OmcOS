@@ -15,5 +15,7 @@ b8 BitFieldSetBitFalse(BitField* const bitfield, u8 bit);
 
 void BitFieldResetBits(BitField* const bitfield);
 
+u8 BitFieldGetBitValue(BitField* const bitfield, u8 bit);
+
 #define BITFIELD
 #endif

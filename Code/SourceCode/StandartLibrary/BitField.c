@@ -28,3 +28,11 @@ b8 BitFieldSetBitFalse(BitField* const bitfield, u8 bit) {
 void BitFieldResetBits(BitField* const bitfield) {
     bitfield->field = 0;
 }
+
+u8 BitFieldGetBitValue(BitField* const bitfield, u8 bit) {
+    if (bit > 31) {
+        return 0;
+    }
+
+    return (bitfield->field >> bit) & 1u;
+}

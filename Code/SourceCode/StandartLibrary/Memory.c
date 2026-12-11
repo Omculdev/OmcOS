@@ -1,6 +1,5 @@
 #include "StandartLibrary/Memory.h"
 #include "Utils/General/Types.h"
-#include "Utils/Macros/Addresses.h"
 
 void memcpy(void* source, void* destination, usize amount) {
     byte* source_ptr = (byte*)(source);
