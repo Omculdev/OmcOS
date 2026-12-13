@@ -2,7 +2,7 @@
 
 #ifndef CLOCK
 
-void enableClock();
+void initClock();
 u32 getCurrentTime();
 u32 timeDifference(u32 start, u32 end);
 

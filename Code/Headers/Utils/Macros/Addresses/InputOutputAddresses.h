@@ -10,6 +10,7 @@
 
 #define GENERAL_PURPOSE_IO_C (*(volatile u32*)(0x40020800))
 #define PORT_C_BIT_SET_RESET (*(volatile u32*)(0x40020818))
+#define GENERAL_PURPOSE_IO_C_DATA_REGISTER (*(volatile u32*)(0x40020814))
 
 #define GENERAL_PURPOSE_IO_D (*(volatile u32*)(0x40020C00))
 
