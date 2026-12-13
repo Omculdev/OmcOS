@@ -1,6 +1,6 @@
 #include "Utils/General/Types.h"
-#include "StandartLibrary/Math.h"
-#include "StandartLibrary/BitField.h"
+#include "StandartLibrary/General/Math.h"
+#include "StandartLibrary/General/BitField.h"
 #include <stdbool.h>
 
 void BitFieldInit(BitField* const bitfield) {

@@ -1,4 +1,4 @@
-#include "StandartLibrary/Math.h"
+#include "StandartLibrary/General/Math.h"
 #include "Utils/General/Types.h"
 
 i32 power(i32 base, u32 exponent) {

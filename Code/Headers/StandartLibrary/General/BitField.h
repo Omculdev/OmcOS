@@ -1,5 +1,5 @@
 #include "Utils/General/Types.h"
-#include "StandartLibrary/Math.h"
+#include "StandartLibrary/General/Math.h"
 
 #ifndef BITFIELD
 

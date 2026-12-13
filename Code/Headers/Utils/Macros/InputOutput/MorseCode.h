@@ -1,0 +1,31 @@
+#ifndef MORSECODE
+
+#define MORSE_A ".-\0"
+#define MORSE_B "-...\0"
+#define MORSE_C "-.-.\0"
+#define MORSE_D "-..\0"
+#define MORSE_E ".\0"
+#define MORSE_F "..-.\0"
+#define MORSE_G "--.\0"
+#define MORSE_H "....\0"
+#define MORSE_I "..\0"
+#define MORSE_J ".---\0"
+#define MORSE_K "-.-\0"
+#define MORSE_L ".-..\0"
+#define MORSE_M "--\0"
+#define MORSE_N "-.\0"
+#define MORSE_O "---\0"
+#define MORSE_P ".--.\0"
+#define MORSE_Q "--.-\0"
+#define MORSE_R ".-.\0"
+#define MORSE_S "...\0"
+#define MORSE_T "-\0"
+#define MORSE_U "..-\0"
+#define MORSE_V "...-\0"
+#define MORSE_W ".--\0"
+#define MORSE_X "-..-\0"
+#define MORSE_Y "-.--\0"
+#define MORSE_Z "--..\0"
+
+#define MORSECODE
+#endif

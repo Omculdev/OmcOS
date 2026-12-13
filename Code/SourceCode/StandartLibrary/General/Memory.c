@@ -1,4 +1,4 @@
-#include "StandartLibrary/Memory.h"
+#include "StandartLibrary/General/Memory.h"
 #include "Utils/General/Types.h"
 
 void memcpy(void* source, void* destination, usize amount) {

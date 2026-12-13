@@ -1,9 +1,9 @@
 #include "System/LED.h"
 #include "Utils/Macros/Addresses/InputOutputAddresses.h"
 #include "Utils/Macros/Addresses/GeneralAddresses.h"
-#include "Utils/Macros/BitUtils.h"
+#include "Utils/Macros/General/BitUtils.h"
 #include "Utils/General/Types.h"
-#include "StandartLibrary/BitField.h"
+#include "StandartLibrary/General/BitField.h"
 #include <stdbool.h>
 
 static void startPortClokingC() {
@@ -25,6 +25,7 @@ static void setC13ToGeneralPurposeOutputMode() {
 void initLED() {
     startPortClokingC();
     setC13ToGeneralPurposeOutputMode();
+    disableLED();
 }
 
 b8 enableLED() {
@@ -34,9 +35,9 @@ b8 enableLED() {
 
     BitField led_control_bitfield;
     BitFieldInit(&led_control_bitfield);
-    BitFieldSetBitTrue(&led_control_bitfield, 13); // 13th pin and first half is logical 1
+    BitFieldSetBitTrue(&led_control_bitfield, 29); // 13th pin and second half is logical 0 IS INVERSED!!!!
 
-    PORT_C_BIT_SET_RESET = led_control_bitfield.field; // atomic copy not |= 
+    PORT_C_BIT_SET_RESET = led_control_bitfield.field; // atomic copy not |=
 
     return true;
 }
@@ -48,13 +49,13 @@ b8 disableLED() {
 
     BitField led_control_bitfield;
     BitFieldInit(&led_control_bitfield);
-    BitFieldSetBitTrue(&led_control_bitfield, 29); // 13th pin and second half is logical 0
+    BitFieldSetBitTrue(&led_control_bitfield, 13); // 13th pin and first half is logical 1 IS INVERSED!!!!
 
-    PORT_C_BIT_SET_RESET = led_control_bitfield.field; // atomic copy not |=
+    PORT_C_BIT_SET_RESET = led_control_bitfield.field; // atomic copy not |= 
 
     return true;
 }
 
 b8 isEnabledLED() {
-    return (b8)(GET_BIT_VALUE(GENERAL_PURPOSE_IO_C_DATA_REGISTER, 13)); // 13th pin
+    return (b8)(!GET_BIT_VALUE(GENERAL_PURPOSE_IO_C_DATA_REGISTER, 13)); // 29th pin IS INVERSED!!!!
 }

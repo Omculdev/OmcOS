@@ -1,6 +1,6 @@
-Build/Timer.o: Code\SourceCode\StandartLibrary\Timer.c \
-  Code\Headers\StandartLibrary\Timer.h \
+Build/Timer.o: Code\SourceCode\StandartLibrary\General\Timer.c \
+  Code\Headers\StandartLibrary\General\Timer.h \
   Code\Headers\Utils\General\Types.h Code\Headers\System\Clock.h
-Code\Headers\StandartLibrary\Timer.h:
+Code\Headers\StandartLibrary\General\Timer.h:
 Code\Headers\Utils\General\Types.h:
 Code\Headers\System\Clock.h:

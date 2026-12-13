@@ -1,8 +1,8 @@
 #include "System/Clock.h"
 #include "Utils/Macros/Addresses/ClockAddresses.h"
 #include "Utils/Macros/Addresses/GeneralAddresses.h"
-#include "StandartLibrary/BitField.h"
-#include "Utils/Macros/BitUtils.h"
+#include "StandartLibrary/General/BitField.h"
+#include "Utils/Macros/General/BitUtils.h"
 
 static void enableHighPrecisionResonator() {
     BitField enable_high_precision_resonator_bitfield;

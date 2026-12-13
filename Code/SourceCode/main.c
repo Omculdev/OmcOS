@@ -1,29 +1,27 @@
 #include <stdint.h>
 #include "Utils/General/Types.h"
-#include "StandartLibrary/BitField.h"
+#include "StandartLibrary/General/BitField.h"
 #include "Utils/Macros/Addresses/GeneralAddresses.h"
 #include "Utils/Macros/Addresses/InputOutputAddresses.h"
 #include "System/Clock.h"
 #include "System/LED.h"
-#include "StandartLibrary/Timer.h"
+#include "StandartLibrary/General/Timer.h"
 #include <stdbool.h>
+#include "StandartLibrary/InputOutput/StandartOutput.h"
 
 int main(void) {
-    initClock();
-    initLED();
+    initClock(); // for sl
+    initLED(); // for sl
     Timer testtimer;
     TimerInit(&testtimer, true);
 
+    OutputData data;
+    initOutputData(&data);
+
     while (1) {
-        if (TimerGetElapsedTimeMilliseconds(&testtimer) > 100) {
-            if (isEnabledLED()) {
-                disableLED();
-                TimerReset(&testtimer, true);
-            }
-            else {
-                enableLED();
-                TimerReset(&testtimer, true);
-            }
+        if (TimerGetElapsedTimeMilliseconds(&testtimer) > 1000) {
+            LEDPrint(&data, "HELLO WORLD");
+            break;
         } 
     }
 

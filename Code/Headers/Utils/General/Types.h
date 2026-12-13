@@ -24,5 +24,7 @@ typedef f64 Degrees;
 typedef char c8;
 typedef unsigned char byte;
 
+typedef c8* string;
+
 #define TYPES
 #endif
