@@ -5,6 +5,8 @@
 #define CLOCK_CONTROL_ENABLE_IO (*(volatile u32*)(0x40023830))
 
 #define GENERAL_PURPOSE_IO_A (*(volatile u32*)(0x40020000))
+#define GENERAL_PURPOSE_IO_A_PULL_UP_PULL_DOWN (*(volatile u32*)(0x4002000C))
+#define GENERAL_PURPOSE_IO_A_DATA_REGISTER (*(volatile u32*)(0x40020010))
 
 #define GENERAL_PURPOSE_IO_B (*(volatile u32*)(0x40020400))
 

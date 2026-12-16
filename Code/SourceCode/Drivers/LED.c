@@ -1,4 +1,4 @@
-#include "System/LED.h"
+#include "Drivers/LED.h"
 #include "Utils/Macros/Addresses/InputOutputAddresses.h"
 #include "Utils/Macros/Addresses/GeneralAddresses.h"
 #include "Utils/Macros/General/BitUtils.h"
@@ -7,11 +7,11 @@
 #include <stdbool.h>
 
 static void startPortClokingC() {
-    BitField ports_cloking_bitfield;
-    BitFieldInit(&ports_cloking_bitfield);
-    BitFieldSetBitTrue(&ports_cloking_bitfield, 2); // 0th bit is port A, 1st bit is port B, 2nd bit is port C
+    BitField port_c_cloking_bitfield;
+    BitFieldInit(&port_c_cloking_bitfield);
+    BitFieldSetBitTrue(&port_c_cloking_bitfield, 2); // 0th bit is port A, 1st bit is port B, 2nd bit is port C
 
-    CLOCK_CONTROL_ENABLE_IO |= ports_cloking_bitfield.field;
+    CLOCK_CONTROL_ENABLE_IO |= port_c_cloking_bitfield.field;
 }
 
 static void setC13ToGeneralPurposeOutputMode() {

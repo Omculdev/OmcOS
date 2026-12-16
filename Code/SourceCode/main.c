@@ -3,26 +3,33 @@
 #include "StandartLibrary/General/BitField.h"
 #include "Utils/Macros/Addresses/GeneralAddresses.h"
 #include "Utils/Macros/Addresses/InputOutputAddresses.h"
-#include "System/Clock.h"
-#include "System/LED.h"
+#include "Drivers/Clock.h"
+#include "Drivers/LED.h"
 #include "StandartLibrary/General/Timer.h"
 #include <stdbool.h>
 #include "StandartLibrary/InputOutput/StandartOutput.h"
+#include "Drivers/Key.h"
+#include "StandartLibrary/InputOutput/StandartInput.h"
 
 int main(void) {
     initClock(); // for sl
     initLED(); // for sl
-    Timer testtimer;
-    TimerInit(&testtimer, true);
+    initKey(); // for sl
+
+    InputData input_data;
+    InputDataInit(&input_data);
 
     OutputData data;
-    initOutputData(&data);
+    OutputDataInit(&data);
 
     while (1) {
-        if (TimerGetElapsedTimeMilliseconds(&testtimer) > 1000) {
-            LEDPrint(&data, "HELLO WORLD");
-            break;
-        } 
+        pollKey(&input_data);
+        if (keyHeld(&input_data)) {
+            enableLED();
+        }
+        if (keyReleased(&input_data)) {
+            disableLED();
+        }
     }
 
     while (1) {};

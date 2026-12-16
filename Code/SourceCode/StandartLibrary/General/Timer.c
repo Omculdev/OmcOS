@@ -1,6 +1,6 @@
 #include "StandartLibrary/General/Timer.h"
 #include "Utils/General/Types.h"
-#include "System/Clock.h"
+#include "Drivers/Clock.h"
 #include <stdbool.h>
 
 void TimerInit(Timer* const timer, b8 start) {

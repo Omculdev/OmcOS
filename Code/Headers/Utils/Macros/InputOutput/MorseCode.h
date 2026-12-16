@@ -27,5 +27,11 @@
 #define MORSE_Y "-.--\0"
 #define MORSE_Z "--..\0"
 
+#define MORSE_INPUT_START "-.-.-\0"
+#define MORSE_INPUT_END_OF_MESSAGE ".-.-.\0"
+#define MORSE_INPUT_END_OF_WORK "...-.-\0"
+#define MORSE_INPUT_READY_TO_LISTEN "-.-\0"
+#define MORSE_INPUT_ERROR "........\0"
+
 #define MORSECODE
 #endif

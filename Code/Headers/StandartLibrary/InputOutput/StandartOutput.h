@@ -7,7 +7,7 @@ typedef struct {
     Timer output_timer;
 } OutputData;
 
-void initOutputData(OutputData* const output_data);
+void OutputDataInit(OutputData* const output_data);
 
 void LEDPrintDot(OutputData* const output_data);
 void LEDPrintDash(OutputData* const output_data);

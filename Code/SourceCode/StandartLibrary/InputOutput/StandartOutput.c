@@ -1,5 +1,5 @@
 #include "StandartLibrary/InputOutput/StandartOutput.h"
-#include "System/LED.h"
+#include "Drivers/LED.h"
 #include "Utils/Macros/InputOutput/InputOutputConstants.h"
 #include "Utils/Macros/InputOutput/MorseCode.h"
 #include <stdbool.h>
@@ -33,7 +33,7 @@ static const string ASCII_symbols_to_morse[128] = {
     ['Z'] = MORSE_Z,
 };
 
-void initOutputData(OutputData* const output_data) {
+void OutputDataInit(OutputData* const output_data) {
     TimerInit(&output_data->output_timer,true);
 }
 
