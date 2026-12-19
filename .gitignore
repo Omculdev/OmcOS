@@ -1,0 +1,5 @@
+*.o
+*.d
+*.bin
+Build/
+*.elf

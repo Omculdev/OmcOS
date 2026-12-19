@@ -1,7 +1,7 @@
 #include "Drivers/Clock.h"
 #include "Utils/Macros/Addresses/ClockAddresses.h"
 #include "Utils/Macros/Addresses/GeneralAddresses.h"
-#include "StandartLibrary/General/BitField.h"
+#include "StandartLibrary/General/Containers/BitField.h"
 #include "Utils/Macros/General/BitUtils.h"
 
 static void enableHighPrecisionResonator() {

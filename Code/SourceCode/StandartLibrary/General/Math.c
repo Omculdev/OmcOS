@@ -1,11 +1,15 @@
 #include "StandartLibrary/General/Math.h"
 #include "Utils/General/Types.h"
 
-i32 power(i32 base, u32 exponent) {
-    i32 number = 1;
-
-    for (u32 index = 0; index < exponent; index++) {
-        number *= base; 
+i32 power(f32 base, f32 exponent) {
+    f32 number = 1;
+    if (exponent == (u64)(exponent)) {
+        for (u32 index = 0; index < exponent; index++) {
+            number *= base; 
+        }
+    }
+    else {
+        // do later
     }
 
     return number;
@@ -20,3 +24,4 @@ u32 factorial(u32 n) {
 
     return number;
 }
+

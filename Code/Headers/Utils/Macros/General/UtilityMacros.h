@@ -1,0 +1,6 @@
+#ifndef UTILITYMACROS
+
+#define INVALID_INDEX -1
+
+#define UTILITYMACROS
+#endif

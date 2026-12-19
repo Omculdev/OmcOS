@@ -1,17 +1,18 @@
 #include <stdint.h>
+#include "Utils/General/Types.h"
 
-extern uint32_t _estack;
-extern uint32_t _sidata;
-extern uint32_t _sdata;
-extern uint32_t _edata;
-extern uint32_t _sbss;
-extern uint32_t _ebss;
+extern u32 _estack;
+extern u32 _sidata;
+extern u32 _sdata;
+extern u32 _edata;
+extern u32 _sbss;
+extern u32 _ebss;
 
 int main(void);
 
 void Reset_Handler(void) {
-    uint32_t *src = &_sidata;
-    uint32_t *dst = &_sdata;
+    u32 *src = &_sidata;
+    u32 *dst = &_sdata;
     while (dst < &_edata) {
         *dst++ = *src++;
     }
@@ -32,9 +33,9 @@ void Default_Handler(void) {
 }
 
 __attribute__((section(".isr_vector")))
-const uint32_t vector_table[] = {
-    (uint32_t)&_estack,        
-    (uint32_t)Reset_Handler,    
-    (uint32_t)Default_Handler,  
-    (uint32_t)Default_Handler   
+const u32 vector_table[] = {
+    (u32)&_estack,        
+    (u32)Reset_Handler,    
+    (u32)Default_Handler,  
+    (u32)Default_Handler   
 };

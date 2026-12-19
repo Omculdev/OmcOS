@@ -10,6 +10,14 @@ _estack = ORIGIN(RAM) + LENGTH(RAM);
 
 SECTIONS
 {
+    _Min_Stack_Size = 0x1000; /* 4 КБ запаса под локальные переменные и прерывания */
+
+    ._user_heap_stack :
+    {
+        . = ALIGN(8);
+        . = . + _Min_Stack_Size;
+        . = ALIGN(8);
+    } >RAM
     .isr_vector :
     {
         . = ALIGN(4);
