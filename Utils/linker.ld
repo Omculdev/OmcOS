@@ -7,18 +7,11 @@ MEMORY
 }
 
 _estack = ORIGIN(RAM) + LENGTH(RAM);
+_Min_Stack_Size = 0x1000;
 
 SECTIONS
 {
-    _Min_Stack_Size = 0x1000; /* 4 КБ запаса под локальные переменные и прерывания */
-
-    ._user_heap_stack :
-    {
-        . = ALIGN(8);
-        . = . + _Min_Stack_Size;
-        . = ALIGN(8);
-    } >RAM
-    .isr_vector :
+     .isr_vector :
     {
         . = ALIGN(4);
         KEEP(*(.isr_vector))
@@ -53,4 +46,12 @@ SECTIONS
         . = ALIGN(4);
         _ebss = .;
     } > RAM
+
+    ._user_heap_stack (NOLOAD) :
+    {
+        . = ALIGN(8);
+        . = . + _Min_Stack_Size;
+        . = ALIGN(8);
+    } >RAM
+
 }

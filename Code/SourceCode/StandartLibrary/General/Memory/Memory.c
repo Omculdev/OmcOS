@@ -1,10 +1,12 @@
 #include "StandartLibrary/General/Memory/Memory.h"
+#include "StandartLibrary/General/Memory/MemoryPage.h"
+#include "Utils/Macros/General/UtilityMacros.h"
 #include "Utils/General/Types.h"
 #include "StandartLibrary/General/Memory/MemoryManager.h"
 #include <stddef.h>
 #include <stdbool.h>
 
-MemoryHandle allocateMemory(MemoryManager* memory_manager, u32 amount_bytes) {
+MemoryHandle allocateMemory(MemoryManager* const memory_manager, u32 amount_bytes) {
     u32 required_page_amount = 0;
     if (amount_bytes % MEMORY_PAGE_SIZE_BYTES == 0) {
         required_page_amount = amount_bytes/MEMORY_PAGE_SIZE_BYTES; 
@@ -27,7 +29,7 @@ MemoryHandle allocateMemory(MemoryManager* memory_manager, u32 amount_bytes) {
     while (amount_remaining > 0) {
         i64 free_index = MemoryManagerFindFreeMemoryPage(memory_manager);
         if (free_index == INVALID_INDEX) {
-            freeMemory(new_memory_handle);
+            freeMemory(memory_manager, &new_memory_handle);
             new_memory_handle.data = NULL;
             break;
         }
@@ -51,21 +53,21 @@ MemoryHandle allocateMemory(MemoryManager* memory_manager, u32 amount_bytes) {
     return new_memory_handle;
 }
 
-b8 readMemory(MemoryHandle* handle, u32 byte_index, byte* output) {
+b8 readMemory(const MemoryHandle* const handle, u32 byte_index, byte* output) {
     u32 page_number = byte_index / MEMORY_PAGE_SIZE_BYTES;
     u32 byte_number = byte_index % MEMORY_PAGE_SIZE_BYTES;
 
     return MemoryPageReadMemory(getMemoryPageByIndex(handle->data, page_number), byte_number, output);
 }
 
-b8 writeMemory(MemoryHandle* handle, u32 byte_index, byte input) {
+b8 writeMemory(const MemoryHandle* const handle, u32 byte_index, byte input) {
     u32 page_number = byte_index / MEMORY_PAGE_SIZE_BYTES;
     u32 byte_number = byte_index % MEMORY_PAGE_REAL_SIZE_BYTES;
 
     return MemoryPageSetMemory(getMemoryPageByIndex(handle->data, page_number), byte_number, input);
 }
 
-b8 freeMemory(MemoryManager* memory_manager, MemoryHandle* handle) {
+b8 freeMemory(MemoryManager* const memory_manager, MemoryHandle* const handle) {
     if (handle->data == NULL) {
         return false;
     }

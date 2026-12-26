@@ -1,9 +1,9 @@
 #include "StandartLibrary/General/Math.h"
 #include "Utils/General/Types.h"
 
-i32 power(f32 base, f32 exponent) {
+f32 power(f32 base, f32 exponent) {
     f32 number = 1;
-    if (exponent == (u64)(exponent)) {
+    if (exponent == (u32)(exponent)) {
         for (u32 index = 0; index < exponent; index++) {
             number *= base; 
         }

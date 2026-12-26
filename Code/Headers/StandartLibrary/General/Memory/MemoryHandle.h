@@ -6,8 +6,8 @@ typedef struct {
     MemoryPage* data;
 } MemoryHandle;
 
-void MemoryHandleInit(MemoryHandle* memory_handle);
-b8 MemoryHandleIsValid(MemoryHandle* memory_handle);
+void MemoryHandleInit(MemoryHandle* const memory_handle);
+b8 MemoryHandleIsValid(const MemoryHandle* const memory_handle);
 
 #define MEMORYHANDLE
 #endif

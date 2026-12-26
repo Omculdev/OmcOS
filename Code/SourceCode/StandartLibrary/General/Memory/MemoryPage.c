@@ -3,19 +3,16 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-void MemoryPageInit(MemoryPage* memory_page) {
+void MemoryPageInit(MemoryPage* const memory_page) {
     memory_page->next = NULL;
     memory_page->data = NULL;
+    memory_page->bytes_used = 0;
+    memory_page->allignment = 0;
 }
 
-void MemoryPageCopy(MemoryPage* source, MemoryPage* destination) {
-    for (u32 index = 0; index < MEMORY_PAGE_SIZE_BYTES; index++) {
-        destination->data[index] = source->data[index];
-    }
-}
-
-void MemoryPageClear(MemoryPage* memory_page) {
+void MemoryPageClear(MemoryPage* const memory_page) {
     memory_page->next = NULL;
+    memory_page->bytes_used = 0;
 
     for (u32 index = 0; index < MEMORY_PAGE_SIZE_BYTES; index++) {
         memory_page->data[index] = 0;
@@ -30,7 +27,7 @@ MemoryPage* getMemoryPage(u32 index) {
     return (MemoryPage*)((byte*)(HEAP_START) + MEMORY_PAGE_REAL_SIZE_BYTES * index);
 }
 
-MemoryPage* getMemoryPageByIndex(MemoryPage* start, u32 amount) {
+MemoryPage* getMemoryPageByIndex(const MemoryPage* const start, u32 amount) {
     MemoryPage* current_page = start;
 
     for (u32 index = 0; index < amount; index++) {
@@ -44,7 +41,7 @@ MemoryPage* getMemoryPageByIndex(MemoryPage* start, u32 amount) {
     return current_page;
 }
 
-MemoryPage* getLastMemoryPage(MemoryPage* start) {
+MemoryPage* getLastMemoryPage(const MemoryPage* const start) {
     MemoryPage* current_page = start;
 
     while (current_page->next != NULL) {
@@ -54,20 +51,21 @@ MemoryPage* getLastMemoryPage(MemoryPage* start) {
     return current_page;
 }
 
-u32 getMemoryPageIndex(MemoryPage* page) {
+u32 getMemoryPageIndex(const MemoryPage* const page) {
     return (u32)((byte*)(page) - (byte*)(HEAP_START)) / MEMORY_PAGE_SIZE_BYTES;
 }
 
-b8 MemoryPageSetMemory(MemoryPage* memory_page, u32 byte_index, byte input) {
+b8 MemoryPageSetMemory(MemoryPage* const memory_page, u32 byte_index, byte input) {
     if (byte_index > MEMORY_PAGE_SIZE_BYTES) {
         return false;
     }
 
+    memory_page->bytes_used++;
     memory_page->data[byte_index] = input;
     return true;
 }
 
-b8 MemoryPageReadMemory(MemoryPage* memory_page, u32 byte_index, byte* output) {
+b8 MemoryPageReadMemory(MemoryPage* const memory_page, u32 byte_index, byte* output) {
     if (byte_index > MEMORY_PAGE_SIZE_BYTES) {
         return false;
     }

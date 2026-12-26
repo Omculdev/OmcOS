@@ -6,9 +6,9 @@ extern u32 _ebss;
 extern u32 _estack;
 extern u32 _Min_Stack_Size;
 
-#define MEMORY_PAGE_SIZE_BYTES ((u32)(256-8))
+#define MEMORY_PAGE_SIZE_BYTES ((u32)(256-12))
 #define MEMORY_PAGE_REAL_SIZE_BYTES ((u32)(256))
-#define MEMORY_PAGE_METADATA_SIZE_BYTES ((u32)(8))
+#define MEMORY_PAGE_METADATA_SIZE_BYTES ((u32)(12))
 #define STACK_SIZE_BYTES ((u32)(_Min_Stack_Size))
 
 #define RAM_START ((volatile u32*)(0x20000000))

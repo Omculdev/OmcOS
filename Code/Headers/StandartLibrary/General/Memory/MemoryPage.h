@@ -2,22 +2,23 @@
 
 #ifndef MEMORYPAGE
 
-typedef struct {
-    MemoryPage* next;
+typedef struct MemoryPage {
+    struct MemoryPage* next;
     byte* data;
+    u16 bytes_used;
+    u16 allignment;
 } MemoryPage; 
 
-void MemoryPageInit(MemoryPage* memory_page);
-void MemoryPageCopy(MemoryPage* source, MemoryPage* destination);
-void MemoryPageClear(MemoryPage* page);
+void MemoryPageInit(MemoryPage* const memory_page);
+void MemoryPageClear(MemoryPage* const page);
 
 MemoryPage* getMemoryPage(u32 index);
-MemoryPage* getMemoryPageByIndex(MemoryPage* start, u32 amount);
-MemoryPage* getLastMemoryPage(MemoryPage* start);
-u32 getMemoryPageIndex(MemoryPage* page);
+MemoryPage* getMemoryPageByIndex(const MemoryPage* const start, u32 amount);
+MemoryPage* getLastMemoryPage(const MemoryPage* const start);
+u32 getMemoryPageIndex(const MemoryPage* const page);
 
-b8 MemoryPageSetMemory(MemoryPage* memory_page, u32 byte_index, byte input);
-b8 MemoryPageReadMemory(MemoryPage* memory_page, u32 byte_index, byte* output);
+b8 MemoryPageSetMemory(MemoryPage* const memory_page, u32 byte_index, byte input);
+b8 MemoryPageReadMemory(MemoryPage* const memory_page, u32 byte_index, byte* output);
 
 #define MEMORYPAGE
 #endif
