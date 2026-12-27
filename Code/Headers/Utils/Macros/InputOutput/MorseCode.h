@@ -1,5 +1,11 @@
 #ifndef MORSECODE
 
+#define DOT '.'
+#define DASH '-'
+#define INTRA_CHARACTER_GAP '~'
+#define LETTER_GAP '#'
+#define WORD_GAP '|'
+
 #define MORSE_A ".-\0"
 #define MORSE_B "-...\0"
 #define MORSE_C "-.-.\0"
@@ -26,6 +32,37 @@
 #define MORSE_X "-..-\0"
 #define MORSE_Y "-.--\0"
 #define MORSE_Z "--..\0"
+#define MORSE_É "..-..\0"
+
+#define MORSE_0 "-----\0"
+#define MORSE_1 ".----\0"
+#define MORSE_2 "..---\0"
+#define MORSE_3 "...--\0"
+#define MORSE_4 "....-\0"
+#define MORSE_5 ".....\0"
+#define MORSE_6 "-....\0"
+#define MORSE_7 "--...\0"
+#define MORSE_8 "---..\0"
+#define MORSE_9 "----.\0"
+
+#define MORSE_PERIOD ".-.-.-\0"
+#define MORSE_COMMA "--..--\0"
+#define MORSE_QUESTION_MARK "..--..\0"
+#define MORSE_APOSTROPHE ".----.\0"
+#define MORSE_EXCLAMATION_MARK "-.-.--\0"
+#define MORSE_SLASH "-..-.\0"
+#define MORSE_BRACKET_OPEN "-.--.\0"
+#define MORSE_BRACKET_CLOSE "-.--.-\0"
+#define MORSE_AMPERSAND ".-...\0"
+#define MORSE_COLON "---...\0"
+#define MORSE_SEMICOLON "-.-.-.\0"
+#define MORSE_EQUALS "-...-\0"
+#define MORSE_PLUS ".-.-.\0"
+#define MORSE_MINUS "-....-\0"
+#define MORSE_UNDERSCORE "..---.-\0"
+#define MORSE_QUOTE ".-..-.\0"
+#define MORSE_AT ".--.-.\0"
+#define MORSE_DOLLAR_SIGN "...-..-\0"
 
 #define MORSE_INPUT_START "-.-.-\0"
 #define MORSE_INPUT_END_OF_MESSAGE ".-.-.\0"

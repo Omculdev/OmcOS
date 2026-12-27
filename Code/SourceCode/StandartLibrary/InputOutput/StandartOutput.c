@@ -2,36 +2,9 @@
 #include "Drivers/LED.h"
 #include "Utils/Macros/InputOutput/InputOutputConstants.h"
 #include "Utils/Macros/InputOutput/MorseCode.h"
+#include "StandartLibrary/InputOutput/MorseCodeTable.h"
 #include <stdbool.h>
-
-static const string ASCII_symbols_to_morse[128] = {
-    ['A'] = MORSE_A,
-    ['B'] = MORSE_B,
-    ['C'] = MORSE_C,
-    ['D'] = MORSE_D,
-    ['E'] = MORSE_E,
-    ['F'] = MORSE_F,
-    ['G'] = MORSE_G,
-    ['H'] = MORSE_H,
-    ['I'] = MORSE_I,
-    ['J'] = MORSE_J,
-    ['K'] = MORSE_K,
-    ['L'] = MORSE_L,
-    ['M'] = MORSE_M,
-    ['N'] = MORSE_N,
-    ['O'] = MORSE_O,
-    ['P'] = MORSE_P,
-    ['Q'] = MORSE_Q,
-    ['R'] = MORSE_R,
-    ['S'] = MORSE_S,
-    ['T'] = MORSE_T,
-    ['U'] = MORSE_U,
-    ['V'] = MORSE_V,
-    ['W'] = MORSE_W,
-    ['X'] = MORSE_X,
-    ['Y'] = MORSE_Y,
-    ['Z'] = MORSE_Z,
-};
+#include "StandartLibrary/InputOutput/MorseToASCII.h"
 
 void OutputDataInit(OutputData* const output_data) {
     TimerInit(&output_data->output_timer,true);
@@ -61,7 +34,7 @@ void LEDPrintDash(OutputData* const output_data) {
 }
 
 void LEDPrintPauseInSymbol(OutputData* const output_data) {
-    basicLEDPrint(output_data, false, IN_SYMBOL_PAUSE_TIME_MILLISECONDS);
+    basicLEDPrint(output_data, false, INTRA_CHARACTER_PAUSE_TIME_MILLISECONDS);
 }
 
 void LEDPrintPauseLetter(OutputData* const output_data) {
@@ -73,7 +46,7 @@ void LEDPrintPauseWord(OutputData* const output_data) {
 }
 
 void LEDPrintChar(OutputData* const output_data, c8 character) {
-    const string morse_character = ASCII_symbols_to_morse[(u32)(character)];
+    const string morse_character = ASCIIToMorse(character);
     if (morse_character == NULL) {
         return;
     }
@@ -81,10 +54,10 @@ void LEDPrintChar(OutputData* const output_data, c8 character) {
     u32 character_morse_index = 0;
     while (morse_character[character_morse_index] != '\0') {
 
-        if (morse_character[character_morse_index] == '.') {
+        if (morse_character[character_morse_index] == DOT) {
             LEDPrintDot(output_data);
         }
-        else if (morse_character[character_morse_index] == '-') {
+        else if (morse_character[character_morse_index] == DASH) {
             LEDPrintDash(output_data);
         }
         else {
@@ -106,7 +79,7 @@ void LEDPrint(OutputData* const output_data, const string str) {
         if (str[string_character_index] == ' ') {
             LEDPrintPauseWord(output_data);
         }
-        else if (ASCII_symbols_to_morse[(u32)(str[string_character_index])] != NULL) {
+        else if (ASCIIToMorse(str[string_character_index]) != NULL) {
             LEDPrintChar(output_data, str[string_character_index]);
         }
         else {

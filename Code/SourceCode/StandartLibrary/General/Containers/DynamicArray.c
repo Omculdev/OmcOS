@@ -86,3 +86,6 @@ b8 DynamicArrayClear(DynamicArray* const dynamic_array) {
     dynamic_array->size = 0;
 }
 
+b8 DynamicArrayIsEmpty(DynamicArray* const dynamic_array) {
+    return dynamic_array->size == 0;
+}
