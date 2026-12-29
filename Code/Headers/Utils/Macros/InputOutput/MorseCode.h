@@ -1,10 +1,15 @@
 #ifndef MORSECODE
 
-#define DOT '.'
-#define DASH '-'
-#define INTRA_CHARACTER_GAP '~'
-#define LETTER_GAP '#'
-#define WORD_GAP '|'
+#define DOT_SYMBOL '.'
+#define DASH_SYMBOL '-'
+#define INTRA_CHARACTER_GAP_SYMBOL '~'
+#define LETTER_GAP_SYMBOL '#'
+#define WORD_GAP_SYMBOL '|'
+#define MORSE_INPUT_START_SYMBOL '['
+#define MORSE_INPUT_END_OF_MESSAGE_SYMBOL ']'
+#define MORSE_INPUT_END_OF_WORK_SYMBOL '}'
+#define MORSE_INPUT_READY_TO_LISTEN_SYMBOL '`'
+#define MORSE_INPUT_ERROR_SYMBOL '*'
 
 #define MORSE_A ".-\0"
 #define MORSE_B "-...\0"
@@ -32,7 +37,6 @@
 #define MORSE_X "-..-\0"
 #define MORSE_Y "-.--\0"
 #define MORSE_Z "--..\0"
-#define MORSE_É "..-..\0"
 
 #define MORSE_0 "-----\0"
 #define MORSE_1 ".----\0"

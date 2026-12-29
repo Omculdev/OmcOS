@@ -2,7 +2,7 @@
 #include "Drivers/LED.h"
 #include "Utils/Macros/InputOutput/InputOutputConstants.h"
 #include "Utils/Macros/InputOutput/MorseCode.h"
-#include "StandartLibrary/InputOutput/MorseCodeTable.h"
+#include "StandartLibrary/InputOutput/MorseToASCII.h"
 #include <stdbool.h>
 #include "StandartLibrary/InputOutput/MorseToASCII.h"
 
@@ -54,10 +54,10 @@ void LEDPrintChar(OutputData* const output_data, c8 character) {
     u32 character_morse_index = 0;
     while (morse_character[character_morse_index] != '\0') {
 
-        if (morse_character[character_morse_index] == DOT) {
+        if (morse_character[character_morse_index] == DOT_SYMBOL) {
             LEDPrintDot(output_data);
         }
-        else if (morse_character[character_morse_index] == DASH) {
+        else if (morse_character[character_morse_index] == DASH_SYMBOL) {
             LEDPrintDash(output_data);
         }
         else {

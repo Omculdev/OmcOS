@@ -10,11 +10,15 @@
 #include "StandartLibrary/InputOutput/StandartOutput.h"
 #include "Drivers/Key.h"
 #include "StandartLibrary/InputOutput/StandartInput.h"
+#include "StandartLibrary/General/Memory/MemoryManager.h"
+#include "StandartLibrary/InputOutput/StandartInput.h"
 
 int main(void) {
     initClock(); // for sl
     initLED(); // for sl
     initKey(); // for sl
+    MemoryManager mem;
+    MemoryManagerInitMemory(&mem);
 
     InputData input_data;
     InputDataInit(&input_data);
@@ -22,13 +26,13 @@ int main(void) {
     OutputData data;
     OutputDataInit(&data);
 
+    c8 arr[100];
     while (1) {
-        pollKey(&input_data);
-        if (keyHeld(&input_data)) {
-            enableLED();
+        if (!readInput(&mem, &input_data, arr, 100)) {
+            LEDPrint(&data, "FAIL");
         }
-        if (keyReleased(&input_data)) {
-            disableLED();
+        else {
+            LEDPrint(&data, "TTTTTT TTTTT");
         }
     }
 

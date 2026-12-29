@@ -1,6 +1,7 @@
 #include "Utils/General/Types.h"
 #include "StandartLibrary/General/Timer.h"
 #include "StandartLibrary/General/Containers/BitField.h"
+#include "StandartLibrary/General/Memory/MemoryManager.h"
 
 #ifndef STANDARTINPUT 
 
@@ -19,7 +20,7 @@ b8 keyPressed(const InputData* const input_data);
 b8 keyReleased(const InputData* const input_data);
 b8 keyHeld(const InputData* const input_data);
 
-string readInput(InputData* const input_data, b8 enable_prefix, b8 enable_postfix); 
+b8 readInput(MemoryManager* const memory_manager, InputData* const input_data, string const output_string, u32 max_output_size); 
 
 #define STANDARTINPUT
 #endif

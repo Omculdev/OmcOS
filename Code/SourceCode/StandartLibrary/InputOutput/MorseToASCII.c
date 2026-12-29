@@ -1,6 +1,7 @@
 #include "StandartLibrary/InputOutput/MorseToASCII.h"
 #include "Utils/Macros/InputOutput/InputOutputConstants.h"
 #include "Utils/Macros/General/UtilityMacros.h"
+#include "Utils/Macros/InputOutput/MorseCode.h"
 
 static const string ASCII_symbols_to_morse[128] = {
     ['A'] = MORSE_A,
@@ -29,7 +30,6 @@ static const string ASCII_symbols_to_morse[128] = {
     ['X'] = MORSE_X,
     ['Y'] = MORSE_Y,
     ['Z'] = MORSE_Z,
-    ['É'] = MORSE_É,
 
     ['0'] = MORSE_0,
     ['1'] = MORSE_1,
@@ -59,18 +59,24 @@ static const string ASCII_symbols_to_morse[128] = {
     ['_'] = MORSE_UNDERSCORE,
     ['\"'] = MORSE_QUOTE,
     ['@'] = MORSE_AT,
-    ['$'] = MORSE_DOLLAR_SIGN
+    ['$'] = MORSE_DOLLAR_SIGN,
+
+    [MORSE_INPUT_START_SYMBOL] = MORSE_INPUT_START,
+    [MORSE_INPUT_END_OF_MESSAGE_SYMBOL] = MORSE_INPUT_END_OF_MESSAGE,
+    [MORSE_INPUT_END_OF_WORK_SYMBOL] = MORSE_INPUT_END_OF_WORK,
+    [MORSE_INPUT_READY_TO_LISTEN_SYMBOL] = MORSE_INPUT_READY_TO_LISTEN,
+    [MORSE_INPUT_ERROR_SYMBOL] = MORSE_INPUT_ERROR
 };
 
 c8 morseToASCII(string morse_string) {
     c8 symbol_acquired = INVALID_SYMBOL;
     for (u32 ascii_table_index = 0; ascii_table_index < ASCII_SYMBOL_AMOUNT; ascii_table_index++) {
         if (ASCII_symbols_to_morse[ascii_table_index] == morse_string) {
-            return (c8)(ascii_table_index);
+            symbol_acquired = (c8)(ascii_table_index);
         }
     }
-
-
+    
+    return symbol_acquired;
 }
 
 string ASCIIToMorse(c8 ascii_character) {
